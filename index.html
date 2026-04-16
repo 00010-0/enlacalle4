@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La historia de Antonio Sánchez</title>
+
+<!-- Fuentes externas -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* INTEGRACIÓN DEL CSS DE TU IMAGEN */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #ffffff; /* Fondo blanco de la imagen */
+  font-family: "Blanquotey", 'Quicksand', sans-serif; /* Fuente de la imagen */
+}
+
+:root {
+  --cream: #F7F3EC;
+  --ink: #1C1A17;
+  --accent: #C4773B;
+  --muted: #6B6259;
+  --soft-accent: rgba(196, 119, 59, 0.1 );
+  --light-warm: #E8DDD0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ESTRUCTURA DE NAVEGACIÓN HORIZONTAL */
+.wrapper {
+  display: flex;
+  height: 100vh;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.wrapper::-webkit-scrollbar { display: none; }
+
+.section {
+  min-width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  scroll-snap-align: center;
+  padding: 20px;
+}
+
+/* TARJETAS DE CONTENIDO */
+.card {
+  width: 100%;
+  max-width: 850px;
+  max-height: 92vh;
+  background: var(--cream);
+  padding: 50px;
+  border-radius: 40px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.1); /* Sombra ajustada para fondo blanco */
+  overflow-y: auto;
+  transform: scale(0.95);
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.section.active .card {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.story-wrap {
+  border-left: 2px solid var(--light-warm);
+  padding-left: 2.5rem;
+  text-align: left;
+}
+
+.label { display: block; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+h1, h2 { font-family: 'Playfair Display', serif; line-height: 1.1; margin-bottom: 1.5rem; }
+h1 em { font-style: italic; color: var(--accent); }
+p { font-size: 1.1rem; line-height: 1.7; color: var(--muted); margin-bottom: 1.2rem; }
+strong { color: var(--ink); }
+
+blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.5rem 0 0.5rem 1.75rem;
+  margin: 2rem 0;
+}
+blockquote p {
+  font-style: italic;
+  font-size: 1.25rem !important;
+  color: var(--ink) !important;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* BOTONES Y CONTACTO */
+.btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 10px 5px;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(196, 119, 59, 0.2); }
+
+.contact-box {
+  background: white;
+  padding: 30px;
+  border-radius: 30px;
+  margin-top: 20px;
+  text-align: center;
+  border: 1px dashed var(--accent);
+}
+.phone-link { font-size: 1.8rem; color: var(--ink); font-weight: 700; display: block; margin: 15px 0; text-decoration: none; }
+
+.hero-card { background: var(--ink); color: var(--cream); text-align: center; }
+.typed-line { font-size: 1.2rem; color: rgba(247,243,236,0.7); min-height: 1.5em; }
+.cursor { display: inline-block; width: 2px; height: 1em; background: var(--accent); animation: blink 0.8s step-end infinite; }
+
+/* PUNTOS DE NAVEGACIÓN */
+.nav-dots { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; background: rgba(0,0,0,0.05); padding: 10px 20px; border-radius: 30px; backdrop-filter: blur(10px); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(0,0,0,0.2); cursor: pointer; }
+.dot.active { background: var(--accent); transform: scale(1.3); }
+
+@keyframes blink { 50% { opacity:0; } }
+
+@media (max-width: 768px) {
+  .card { padding: 35px 25px; }
+  .story-wrap { padding-left: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper" id="wrapper">
+  
+  <section class="section active">
+    <div class="card hero-card">
+      <p class="header-label">Historia real · Zaragoza, 2026</p>
+      <h1>Soy <em>Antonio</em>.  
+Esta es mi verdad.</h1>
+      <p class="typed-line"><span id="typed"></span><span class="cursor"></span></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <span class="label">Mi situación</span>
+      <div class="story-wrap">
+        <h2>Todo cambió cuando  
+perdí a mi madre.</h2>
+        <p>Me llamo <strong>Antonio Sánchez</strong>. Cuando murió mi madre, la relación con mi padre se rompió del todo. Sin ella, no hubo tregua posible. La convivencia se volvió insostenible.</p>
+        <blockquote>
+          <p>"Buscó una riña cualquiera para denunciarme por agresión. Era mentira. Fui a juicio, y gané."</p>
+        </blockquote>
+        <p>Fui absuelto porque no le pegué. Pero tengo una orden de alejamiento que me impide entrar en <strong>mi propio hogar</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <span class="label">Oportunidad laboral</span>
+      <h2>¿Puedes darme una oportunidad?</h2>
+      <div class="contact-box">
+        <span class="label" style="margin-bottom:0">Contacto Directo</span>
+        <a href="tel:+34691342480" class="phone-link">+34 691 342 480</a>
+        <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+          <a href="tel:+34691342480" class="btn">Llamar</a>
+          <a href="https://wa.me/34691342480" class="btn" style="background: #25D366;">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card" style="text-align: center;">
+      <span class="label">Apoyo económico</span>
+      <h2>Cada gesto cuenta.</h2>
+      <div style="background: var(--ink ); color: var(--cream); padding: 30px; border-radius: 25px; margin-top: 20px;">
+        <span style="font-family: monospace; font-size: 1.1rem; display: block; margin: 15px 0; color: var(--accent); word-break: break-all;" id="iban-val">ES1320855272810330943405</span>
+        <button class="btn" onclick="copyIBAN()" id="copyBtn">📋 Copiar IBAN</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav-dots" id="nav-dots"></div>
+
+<script>
+// MÁQUINA DE ESCRIBIR
+const phrases = ['No tengo donde dormir esta noche.', 'Solo pido una oportunidad laboral.', 'Gracias por leer mi historia.'];
+let pi = 0, ci = 0, del = false;
+const tel = document.getElementById('typed');
+function tick() {
+  const p = phrases[pi];
+  if (!del) {
+    tel.textContent = p.slice(0, ++ci);
+    if (ci === p.length) { del = true; return setTimeout(tick, 2000); }
+    setTimeout(tick, 50);
+  } else {
+    tel.textContent = p.slice(0, --ci);
+    if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; return setTimeout(tick, 400); }
+    setTimeout(tick, 30);
+  }
+}
+setTimeout(tick, 1000);
+
+// NAVEGACIÓN
+const wrapper = document.getElementById('wrapper');
+const sections = document.querySelectorAll('.section');
+const dotsContainer = document.getElementById('nav-dots');
+
+sections.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.classList.add('dot');
+  if (i === 0) dot.classList.add('active');
+  dot.onclick = () => wrapper.scrollTo({ left: window.innerWidth * i, behavior: 'smooth' });
+  dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll('.dot');
+wrapper.addEventListener('scroll', () => {
+  let index = Math.round(wrapper.scrollLeft / window.innerWidth);
+  sections.forEach((s, i) => {
+    s.classList.toggle('active', i === index);
+    dots[i].classList.toggle('active', i === index);
+  });
+});
+
+// COPIAR IBAN
+function copyIBAN() {
+  const iban = document.getElementById('iban-val').textContent;
+  navigator.clipboard.writeText(iban).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✓ Copiado';
+    setTimeout(() => { btn.textContent = '📋 Copiar IBAN'; }, 2000);
+  });
+}
+
+// SCROLL RUEDA
+wrapper.addEventListener('wheel', (e) => {
+  if (e.deltaY !== 0) {
+    e.preventDefault();
+    wrapper.scrollBy({ left: e.deltaY > 0 ? window.innerWidth : -window.innerWidth, behavior: 'smooth' });
+  }
+}, { passive: false });
+</script>
+
+</body>
+</html>
